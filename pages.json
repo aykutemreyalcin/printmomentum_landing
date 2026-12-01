@@ -44,6 +44,17 @@
       "updated": "2026-12-01",
       "indexable": true,
       "llms": "Holiday trademark checklist: 25 names registered for clothing in the US (USPTO numbers, checked 11 Nov 2026)"
+    },
+    {
+      "path": "/rising-t-shirt-report/",
+      "key": "data:rising_report",
+      "kind": "data",
+      "en": "rising-t-shirt-report/index.html",
+      "tr": "tr/rising-t-shirt-report/index.html",
+      "liveFrom": "2026-12-08",
+      "updated": "2026-12-08",
+      "indexable": true,
+      "llms": "Rising t-shirt report: what rose fastest in Etsy search in the week to 1 Dec 2026 (themes, listing age, trademark-name share), from 184,554 t-shirts"
     }
   ],
   "legal": [
