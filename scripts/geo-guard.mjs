@@ -40,9 +40,12 @@ const allowedPrices = new Set([
   ...['proMonthly', 'proYearly', 'foundingMonthly', 'foundingYearly'].map((k) => String(facts.pricing[k])),
 ])
 
-const livePages = pages.filter((p) => p.liveFrom <= today)
+const liveOn = (day) => pages.filter((p) => p.liveFrom <= day)
+const livePages = liveOn(today)
 const livePaths = new Set(livePages.map((p) => p.path))
-const liveUrls = new Set(livePages.flatMap((p) => [`${O}${p.path}`, ...(p.tr ? [`${O}/tr${p.path}`] : [])]))
+// A held-back page is judged as of its own release day (it is not uploaded before then).
+const pathsOn = (day) => new Set(liveOn(day).map((p) => p.path))
+const urlsOn = (day) => new Set(liveOn(day).flatMap((p) => [`${O}${p.path}`, ...(p.tr ? [`${O}/tr${p.path}`] : [])]))
 
 const seen = { title: new Map(), desc: new Map() }
 for (const page of pages) {
@@ -57,6 +60,9 @@ for (const page of pages) {
       continue
     }
     const html = readFileSync(join(root, file), 'utf8')
+    const day = page.liveFrom > today ? page.liveFrom : today
+    const liveUrls = urlsOn(day)
+    const linkable = pathsOn(day)
     const url = `${O}${lang === 'tr' ? '/tr' : ''}${page.path}`
     const title = (html.match(/<title[^>]*>([^<]*)<\/title>/) || [])[1] || ''
     const desc = (html.match(/<meta\s+name="description"\s+content="([^"]*)"/) || [])[1] || ''
@@ -99,7 +105,7 @@ for (const page of pages) {
     if (/\bundefined\b|\bNaN\b/.test(body)) fail(where, 'leftover undefined / NaN')
     for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
       const clean = href.replace(/^\/tr\//, '/')
-      if (pages.some((p) => p.path === clean) && !livePaths.has(clean)) fail(where, `links to held-back page ${href}`)
+      if (pages.some((p) => p.path === clean) && !linkable.has(clean)) fail(where, `links to held-back page ${href}`)
     }
   }
   if (/etsy/i.test(page.path)) fail(page.path, 'public URL contains "etsy" (Etsy API terms)')
