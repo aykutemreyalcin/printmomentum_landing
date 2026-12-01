@@ -1,0 +1,50 @@
+{
+  "_note": "Single source of truth for every price and product claim used by llms.txt, JSON-LD and the guard. Change a value here, then run node scripts/build-geo.mjs and node scripts/build-pages.mjs. i18n.js copy must agree (checked by scripts/geo-guard.mjs).",
+  "brand": "PrintMomentum",
+  "alternateNames": ["Print Momentum", "printmomentum.com"],
+  "domain": "printmomentum.com",
+  "origin": "https://printmomentum.com",
+  "appUrl": "https://app.printmomentum.com/",
+  "updated": "2026-12-01",
+  "oneLiner": "Connect your Etsy shop through Etsy's official read-only sign-in, PrintMomentum checks every title and tag against 400+ protected brand, character, team and celebrity names every day, and you see exactly which word is risky and where before a takedown costs you the listing.",
+  "summary": "PrintMomentum (printmomentum.com) is a web tool for Etsy print-on-demand t-shirt sellers: a daily trademark risk scan of your own listings and a list of the t-shirt designs rising fastest in Etsy search, with a speed score from 0 to 100.",
+  "disambiguation": "PrintMomentum is a software tool, not a print shop or print-on-demand fulfillment service. It is not affiliated with Etsy, Inc., Merch Momentum, or the Momentum planner app.",
+  "audience": "Etsy sellers of print-on-demand t-shirts (Printify, Printful, Gelato and similar), mostly selling to the US.",
+  "pricing": {
+    "currency": "USD",
+    "taxIncluded": true,
+    "trialDays": 14,
+    "trialNeedsCard": false,
+    "freePlan": "After the trial, accounts move to a free plan that shows the shop's trademark risk count and the top 5 designs of each niche.",
+    "proMonthly": 29,
+    "proYearly": 199,
+    "foundingMonthly": 19,
+    "foundingYearly": 149,
+    "foundingSeats": 50,
+    "foundingLockMonths": 12,
+    "cancel": "Cancel from your profile in the app; access continues to the end of the paid period; no partial refunds; pause for 1 or 2 months instead.",
+    "processor": "Stripe"
+  },
+  "product": {
+    "risingChecksPerDay": 6,
+    "speedScoreRange": "0 to 100",
+    "watchlistNames": "400+",
+    "shopScanCadence": "daily",
+    "firstScanSeconds": 60,
+    "etsyAccess": "Official Etsy API, read-only OAuth; no browser extension; cannot edit, delete or publish listings or message buyers.",
+    "salesEstimates": "Monthly sales of other shops' designs are estimated ranges from public signals, not exact figures."
+  },
+  "cannotDo": [
+    "It is not legal advice and not a full trademark search: it only matches names on its own watchlist of 400+ protected names.",
+    "It does not check images or artwork, only titles and tags.",
+    "It does not show exact sales for other shops' designs, only estimated ranges.",
+    "It covers Etsy t-shirts only, not other products or marketplaces.",
+    "It does not do keyword or tag SEO research."
+  ],
+  "notFor": ["Dropshipping, handmade-only and vintage sellers", "Amazon Merch-only sellers"],
+  "freeTools": [
+    { "name": "Free trademark phrase check", "path": "/trademark-check/", "what": "Check one title, tag or slogan against the watchlist, no sign-up, rate-limited." }
+  ],
+  "sameAs": ["https://t.me/printmomentumtr", "https://printmomentum-weekly.beehiiv.com/", "https://www.reddit.com/user/printmomentum/"],
+  "publishCap": { "start": "2026-12-01", "maxPerDay": 3, "launchDay": null, "launchMax": 100 }
+}

@@ -19,6 +19,15 @@ node scripts/check-i18n.mjs && node scripts/build-pages.mjs --check && node --ch
 
 CI runs the same checks on every pull request.
 
+### GEO files (sitemap, robots, llms.txt) and the guard
+
+- `facts.json`: single source for prices, trial, cadence and product claims. Change a number here first; the guard fails if `i18n.js` copy or JSON-LD disagree.
+- `pages.json`: every public page with its cross-language `key`, `liveFrom` (UTC release day) and `updated` (sitemap lastmod; move it only when the words change).
+- `node scripts/build-geo.mjs` writes `robots.txt` (named AI crawler groups), `sitemap.xml`, `llms.txt`, `llms-full.txt` for today; pages with a future `liveFrom` are left out and not uploaded (`--excludes`). The daily scheduled deploy (00:05 UTC) releases them on their day.
+- `node scripts/geo-guard.mjs`: titles <= 60, descriptions 70-165, one H1, self canonical, hreflang only to live pages, JSON-LD parses (no `Product`, no ratings), banned claims, facts vs copy, and the publish cap (max 3 new indexable URLs per UTC day; an EN page + its TR copy = 2).
+- `build-pages.mjs` also generates WebPage, BreadcrumbList and FAQPage JSON-LD between the `<!-- geo:jsonld -->` markers (FAQPage from the visible FAQ).
+- `node scripts/ai-traffic.mjs <caddy access log>`: AI crawler reads and human landings by channel (needs the Caddy `log` block).
+
 ## Deploy
 
 Pushes to `main` sync this folder to S3 (with `--delete`) and EC2 via GitHub Actions (`.github/workflows/ci.yml`), then check that the live `i18n.js` matches the commit.

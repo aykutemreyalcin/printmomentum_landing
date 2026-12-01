@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily at 00:05 UTC: re-deploy so pages whose liveFrom (pages.json) is today go live,
+  # and sitemap.xml / llms.txt are rebuilt for the day.
+  schedule:
+    - cron: "5 0 * * *"
 
 permissions:
   contents: read
@@ -29,14 +33,28 @@ jobs:
           node --check script.js
           node --check theme-init.js
           node --check i18n.js
+      - name: GEO files and guard (titles, descriptions, canonical, hreflang, JSON-LD, facts, publish cap)
+        run: |
+          node scripts/build-geo.mjs
+          node scripts/geo-guard.mjs
 
   deploy:
     needs: check
-    # Push to main, or a manual run on main (re-deploy without a commit).
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    # Push to main, a manual run on main, or the daily schedule (scheduled release of liveFrom pages).
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Build sitemap, robots and llms files for today (UTC)
+        run: |
+          node scripts/build-geo.mjs
+          node scripts/geo-guard.mjs
+          # Pages whose liveFrom is in the future are not uploaded yet.
+          node scripts/build-geo.mjs --excludes > held-back-excludes.txt
+          echo "held back: $(cat held-back-excludes.txt)"
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v5
         with:
@@ -48,14 +66,20 @@ jobs:
           set -euo pipefail
           # --delete: files removed from the repo also disappear from S3 (and so from the box,
           # whose sync below also uses --delete). Excluded paths are never uploaded.
-          aws s3 sync . "s3://${AWS_S3_BUCKET}/host/landing/" --delete \
-            --exclude ".git/*" \
-            --exclude ".github/*" \
-            --exclude ".gitignore" \
-            --exclude "README.md" \
-            --exclude "scripts/*" \
-            --exclude "favicon.png" \
-            --exclude "pm-logo.png"
+          # shellcheck disable=SC2046
+          eval "aws s3 sync . \"s3://${AWS_S3_BUCKET}/host/landing/\" --delete \
+            $(cat held-back-excludes.txt) \
+            --exclude \"held-back-excludes.txt\" \
+            --exclude \"facts.json\" \
+            --exclude \"pages.json\" \
+            --exclude \".git/*\" \
+            --exclude \".github/*\" \
+            --exclude \".gitignore\" \
+            --exclude \"README.md\" \
+            --exclude \"scripts/*\" \
+            --exclude \"favicon.png\" \
+            --exclude \"pm-logo.png\""
+
           # Large source images (720 KB each, unreferenced) are kept in the repo only.
           aws s3 rm "s3://${AWS_S3_BUCKET}/host/landing/favicon.png" --only-show-errors || true
           aws s3 rm "s3://${AWS_S3_BUCKET}/host/landing/pm-logo.png" --only-show-errors || true

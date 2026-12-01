@@ -1,0 +1,59 @@
+{
+  "_note": "Every public page. key = cross-language id (kind:name). liveFrom = UTC date the page becomes indexable (first release); pages before the cap start keep their first deploy date. updated = date the page's words last changed (sitemap lastmod). en/tr = files; tr null = English only. indexable false = noindex, follow, out of sitemap and llms.txt.",
+  "pages": [
+    {
+      "path": "/",
+      "key": "home:home",
+      "kind": "home",
+      "en": "index.html",
+      "tr": "tr/index.html",
+      "liveFrom": "2026-08-24",
+      "updated": "2026-12-01",
+      "indexable": true,
+      "llms": "Home: what PrintMomentum does, pricing, FAQ"
+    },
+    {
+      "path": "/trademark-check/",
+      "key": "tool:phrase_check",
+      "kind": "tool",
+      "en": "trademark-check/index.html",
+      "tr": "tr/trademark-check/index.html",
+      "liveFrom": "2026-10-07",
+      "updated": "2026-12-01",
+      "indexable": true,
+      "llms": "Free trademark phrase check: test one title, tag or slogan against the watchlist, no sign-up"
+    },
+    {
+      "path": "/how-we-measure/",
+      "key": "trust:method",
+      "kind": "trust",
+      "en": "how-we-measure/index.html",
+      "tr": "tr/how-we-measure/index.html",
+      "liveFrom": "2026-10-07",
+      "updated": "2026-12-01",
+      "indexable": true,
+      "llms": "How we measure momentum: the signals behind the speed score, labels and limits"
+    },
+    {
+      "path": "/black-friday-trademark-checklist/",
+      "key": "data:holiday_tm",
+      "kind": "data",
+      "en": "black-friday-trademark-checklist/index.html",
+      "tr": "tr/black-friday-trademark-checklist/index.html",
+      "liveFrom": "2026-11-11",
+      "updated": "2026-12-01",
+      "indexable": true,
+      "llms": "Holiday trademark checklist: 25 names registered for clothing in the US (USPTO numbers, checked 11 Nov 2026)"
+    }
+  ],
+  "legal": [
+    {
+      "path": "/privacy.html",
+      "updated": "2026-11-11"
+    },
+    {
+      "path": "/terms.html",
+      "updated": "2026-11-11"
+    }
+  ]
+}
