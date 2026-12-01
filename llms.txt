@@ -1,0 +1,38 @@
+# PrintMomentum
+
+> Connect your Etsy shop through Etsy's official read-only sign-in, PrintMomentum checks every title and tag against 400+ protected brand, character, team and celebrity names every day, and you see exactly which word is risky and where before a takedown costs you the listing.
+
+PrintMomentum (printmomentum.com) is a web tool for Etsy print-on-demand t-shirt sellers: a daily trademark risk scan of your own listings and a list of the t-shirt designs rising fastest in Etsy search, with a speed score from 0 to 100.
+
+Not to be confused with: PrintMomentum is a software tool, not a print shop or print-on-demand fulfillment service. It is not affiliated with Etsy, Inc., Merch Momentum, or the Momentum planner app.
+
+## Key facts
+- For: Etsy sellers of print-on-demand t-shirts (Printify, Printful, Gelato and similar), mostly selling to the US.
+- Rising designs: Etsy search checked 6 times a day; each t-shirt design gets a speed score from 0 to 100.
+- Shop scan: Official Etsy API, read-only OAuth; no browser extension; cannot edit, delete or publish listings or message buyers. First scan takes about 60 seconds, then it re-checks daily.
+- Sales estimates: Monthly sales of other shops' designs are estimated ranges from public signals, not exact figures.
+- Every new account gets 14 days of full Pro, no card needed.
+- Free plan after the trial: shows the shop's trademark risk count and the top 5 designs of each niche.
+- Pro: $29 a month or $199 a year, tax included, every feature.
+- Founding Member: $19 a month or $149 a year for the first 50 members, price fixed for 12 months.
+- Cancel: Cancel from your profile in the app; access continues to the end of the paid period; no partial refunds; pause for 1 or 2 months instead. Payments by Stripe.
+
+## What it cannot do
+- It is not legal advice and not a full trademark search: it only matches names on its own watchlist of 400+ protected names.
+- It does not check images or artwork, only titles and tags.
+- It does not show exact sales for other shops' designs, only estimated ranges.
+- It covers Etsy t-shirts only, not other products or marketplaces.
+- It does not do keyword or tag SEO research.
+
+## Pages
+- [Home](https://printmomentum.com/): what PrintMomentum does, pricing, FAQ
+- [Free trademark phrase check](https://printmomentum.com/trademark-check/): test one title, tag or slogan against the watchlist, no sign-up
+- [How we measure momentum](https://printmomentum.com/how-we-measure/): the signals behind the speed score, labels and limits
+- [Holiday trademark checklist](https://printmomentum.com/black-friday-trademark-checklist/): 25 names registered for clothing in the US (USPTO numbers, checked 11 Nov 2026)
+- Turkish versions: https://printmomentum.com/tr/ (same pages under /tr/)
+- App (sign in, free trial): https://app.printmomentum.com/
+
+## Optional
+- [Privacy](https://printmomentum.com/privacy.html)
+- [Terms](https://printmomentum.com/terms.html)
+- [Full text for assistants](https://printmomentum.com/llms-full.txt)
