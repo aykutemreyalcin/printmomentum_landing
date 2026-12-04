@@ -26,6 +26,7 @@ CI runs the same checks on every pull request.
 - `node scripts/build-geo.mjs` writes `robots.txt` (named AI crawler groups), `sitemap.xml`, `llms.txt`, `llms-full.txt` for today; pages with a future `liveFrom` are left out and not uploaded (`--excludes`). The daily scheduled deploy (00:05 UTC) releases them on their day.
 - `node scripts/geo-guard.mjs`: titles <= 60, descriptions 70-165, one H1, self canonical, hreflang only to live pages, JSON-LD parses (no `Product`, no ratings), banned claims, facts vs copy, and the publish cap (max 3 new indexable URLs per UTC day; an EN page + its TR copy = 2).
 - `build-pages.mjs` also generates WebPage, BreadcrumbList and FAQPage JSON-LD between the `<!-- geo:jsonld -->` markers (FAQPage from the visible FAQ).
+- `node scripts/indexnow.mjs --changed|--all|<urls> [--dry-run]`: pings IndexNow (Bing and others). The deploy runs `--changed` after each release; the key file is `<32 hex>.txt` in the repo root (public by design, do not rename).
 - `node scripts/ai-traffic.mjs <caddy access log>`: AI crawler reads and human landings by channel (needs the Caddy `log` block).
 
 ## Deploy
