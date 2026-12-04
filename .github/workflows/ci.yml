@@ -33,6 +33,7 @@ jobs:
           node --check script.js
           node --check theme-init.js
           node --check i18n.js
+          node --check scripts/indexnow.mjs
       - name: GEO files and guard (titles, descriptions, canonical, hreflang, JSON-LD, facts, publish cap)
         run: |
           node scripts/build-geo.mjs
@@ -136,3 +137,6 @@ jobs:
           done
           echo "Live i18n.js (sha256 ${got:-none}) does not match this commit (sha256 ${want})."
           exit 1
+      - name: IndexNow ping (pages whose liveFrom or updated is today)
+        # Bing/Yandex/Seznam/Naver/Yep via api.indexnow.org. A failed ping only warns; the deploy is already live.
+        run: node scripts/indexnow.mjs --changed || echo "::warning::IndexNow ping failed"
