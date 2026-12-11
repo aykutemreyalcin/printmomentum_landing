@@ -29,6 +29,7 @@ Not to be confused with: PrintMomentum is a software tool, not a print shop or p
 - [Free trademark phrase check](https://printmomentum.com/trademark-check/): test one title, tag or slogan against the watchlist, no sign-up
 - [How we measure momentum](https://printmomentum.com/how-we-measure/): the signals behind the speed score, labels and limits
 - [Holiday trademark checklist](https://printmomentum.com/black-friday-trademark-checklist/): 25 names registered for clothing in the US (USPTO numbers, checked 11 Nov 2026)
+- [Rising t-shirt report](https://printmomentum.com/rising-t-shirt-report/): what rose fastest in Etsy search in the week to 1 Dec 2026 (themes, listing age, trademark-name share), from 184,554 t-shirts
 - Turkish versions: https://printmomentum.com/tr/ (same pages under /tr/)
 - App (sign in, free trial): https://app.printmomentum.com/
 

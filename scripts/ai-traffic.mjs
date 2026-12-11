@@ -27,6 +27,7 @@ const BOTS = {
 }
 const SEARCH_HOSTS = ['google.', 'bing.com', 'duckduckgo.com', 'yahoo.', 'yandex.', 'search.brave.com', 'ecosia.org']
 const GENERIC_BOT = /bot|crawl|spider|slurp|fetch|curl|wget|python|node-fetch|axios|go-http|headless|lighthouse|monitor|preview/i
+const PAGE = /(\/|\.html)$/
 const ASSET = /\.(css|js|png|ico|svg|jpg|jpeg|webp|woff2?|xml|txt|json|map)$/i
 
 const hostOf = (u) => {
@@ -76,7 +77,14 @@ for await (const line of rl) {
     inc(d.bots, `${role[0]}:${role[1]}${status >= 400 ? ` (${status})` : ''}`)
     continue
   }
-  if (req.method !== 'GET' || ASSET.test(path) || status >= 400 || path.startsWith('/api')) continue
+  // A landing is a page actually served: GET, 200/304 (not the http->https 308s or 404s scanners collect),
+  // a page path (/, folder/ or .html, no dot-files), from a real browser user agent.
+  if (req.method !== 'GET' || (status !== 200 && status !== 304) || path.startsWith('/api')) continue
+  if (ASSET.test(path) || !PAGE.test(path) || path.includes('/.')) continue
+  if (!/^Mozilla\/5\.0 \(/.test(ua)) {
+    inc(d.bots, 'other:non-browser client')
+    continue
+  }
   const params = new URLSearchParams(uri.includes('?') ? uri.slice(uri.indexOf('?') + 1) : '')
   const utm = (params.get('utm_source') || '').toLowerCase().replace(/^www\./, '')
   const rh = hostOf(ref)
@@ -103,4 +111,5 @@ console.log(`\n== last ${days} days`)
 console.log('crawlers:', JSON.stringify(total.bots, null, 1))
 console.log('human landings by channel:', JSON.stringify(total.humans, null, 1))
 console.log('top landings:', JSON.stringify(Object.fromEntries(Object.entries(total.landings).sort((a, b) => b[1] - a[1]).slice(0, 25)), null, 1))
-console.log('\nNote: page-level "humans" are requests from non-bot user agents without scroll/session data; treat as an upper bound.')
+console.log('\nNote: "humans" = served page views (GET 200/304, page path, browser user agent) without session data; an upper bound.')
+console.log('The owner\'s and our own agents\' visits are included (no IPs are logged). Claude-User hits are usually our Claude Code sessions.')
